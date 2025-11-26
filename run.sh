@@ -24,6 +24,9 @@ for file in "$INPUT_DIR"/*; do
         filename="${basename%.*}"
         extension="${basename##*.}"
 
+        output_box=$OUTPUT_DIR/$filename-box-blur.$extension
+        output_gaussian=$OUTPUT_DIR/$filename-gaussian-blur.$extension
+
         echo
         echo Processing file $basename with box blur
         $EXECUTABLE $file $output_box --radius $RADIUS --algo BOX_BLUR
